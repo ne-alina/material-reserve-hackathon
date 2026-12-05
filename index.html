@@ -1,0 +1,70 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Резерв материалов</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="reserve.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <span class="mark" aria-hidden="true">Р</span>
+      <span>Монтажные заявки</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Резерв материалов</h1>
+        <p>Распределение складских остатков по монтажным заявкам</p>
+      </div>
+      <div class="actions">
+        <button id="demo" class="secondary">Загрузить демо</button>
+        <button id="import">Импорт JSON</button>
+        <input id="file" type="file" accept=".json,application/json" aria-label="Выберите JSON-файл" hidden>
+      </div>
+    </section>
+    <p id="notice" role="status" hidden></p>
+    <section aria-label="Сводка" id="summary" class="summary" hidden>
+      <div><span>Всего заявок</span><strong id="total">0</strong></div>
+      <div><span>В резерве</span><strong id="reserved">0</strong></div>
+      <div><span>Ожидают</span><strong id="waiting">0</strong></div>
+      <div><span>Отменены</span><strong id="cancelled">0</strong></div>
+    </section>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="requests-title">
+        <div class="panel-head">
+          <h2 id="requests-title">Заявки</h2>
+          <button class="secondary" id="export" disabled>Скачать JSON</button>
+        </div>
+        <p class="empty" id="empty">Импортируйте JSON или загрузите демо, чтобы увидеть распределение.</p>
+        <div class="table-wrap" id="table-wrap" hidden tabindex="0" role="region" aria-label="Таблица заявок">
+          <table>
+            <thead><tr><th scope="col">Номер</th><th scope="col">Приоритет</th><th scope="col">Материалы</th><th scope="col">Статус</th><th scope="col">Дефицит</th><th scope="col">Действие</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <aside class="panel" aria-labelledby="stock-title">
+        <div class="panel-head"><h2 id="stock-title">Свободные остатки</h2></div>
+        <p class="empty" id="stock-empty">Остатки появятся после загрузки.</p>
+        <dl id="stock" hidden></dl>
+      </aside>
+    </div>
+  </main>
+  <dialog id="cancel-dialog" aria-labelledby="cancel-title" aria-describedby="cancel-description">
+    <form method="dialog">
+      <h2 id="cancel-title">Отменить резерв?</h2>
+      <p id="cancel-description"></p>
+      <ul id="released"></ul>
+      <div class="actions">
+        <button class="secondary" value="keep" autofocus>Сохранить резерв</button>
+        <button class="danger" value="cancel">Отменить резерв</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
